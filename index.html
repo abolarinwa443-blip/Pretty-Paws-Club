@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretty Paws Club — Match With Your Fur Baby 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#fdf8f5;--ivory-dk:#f9f0ea;--ivory-mid:#f4e8e0;
+  --blush:#f9e8ec;--blush-dk:#f4dce2;
+  --pink:#e8456a;--pink-lt:#ee6a87;--pink-dk:#c43558;--pink-pale:rgba(232,69,106,0.1);
+  --rose:#c4687a;--rose-pale:rgba(196,104,122,0.1);
+  --plum:#3d1f2d;--plum-lt:#5a3048;--plum-pale:rgba(61,31,45,0.07);
+  --nude:#d4a0a8;--nude-lt:#e8c4c8;
+  --white:#ffffff;--text:#2a1018;--mid:#7a4a58;--light:#b890a0;
+  --border:rgba(61,31,45,0.1);--border-md:rgba(61,31,45,0.16);
+  --shadow:0 8px 48px rgba(61,31,45,0.12);--shadow-sm:0 2px 20px rgba(61,31,45,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;}
+
+/* confetti dot pattern */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.025;
+  background-image:radial-gradient(circle,var(--pink) 1px,transparent 1px);
+  background-size:28px 28px;}
+
+/* ANNOUNCE */
+.announce{background:var(--pink);padding:10px 20px;text-align:center;overflow:hidden;
+  position:relative;z-index:10;}
+.announce-track{display:inline-flex;white-space:nowrap;animation:aticker 18s linear infinite;}
+.at-item{font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:600;
+  color:white;letter-spacing:0.5px;padding:0 32px;}
+.at-sep{color:rgba(255,255,255,0.5);margin-right:32px;}
+@keyframes aticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(253,248,245,0.97);backdrop-filter:blur(14px);
+  border-bottom:2px solid var(--blush-dk);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;height:74px;box-shadow:0 2px 20px rgba(61,31,45,0.06);}
+.nav-logo{font-family:'Pacifico',cursive;font-size:24px;color:var(--pink);
+  text-decoration:none;cursor:pointer;letter-spacing:0.5px;}
+.nav-logo .paw{font-style:normal;margin-left:4px;}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{font-size:13px;font-weight:600;color:var(--mid);text-decoration:none;
+  padding:0 14px;transition:color 0.2s;}
+.nav-links a:hover{color:var(--pink);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-free-badge{background:var(--blush);border:1.5px solid var(--nude-lt);border-radius:20px;
+  padding:5px 14px;font-size:11.5px;font-weight:700;color:var(--rose);white-space:nowrap;}
+.nav-shop{background:var(--pink);color:white;border:none;border-radius:24px;
+  padding:10px 22px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.nav-shop:hover{background:var(--pink-dk);transform:translateY(-1px);box-shadow:0 4px 16px rgba(232,69,106,0.3);}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:2.5px;background:var(--plum);border-radius:2px;}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:92vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;}
+.hero-bg{position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--blush) 0%,var(--ivory) 60%,var(--blush-dk) 100%);}
+/* decorative arcs */
+.hero-arc{position:absolute;bottom:-120px;right:-120px;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,69,106,0.07) 0%,transparent 70%);pointer-events:none;}
+.hero-arc2{position:absolute;top:-80px;left:45%;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,69,106,0.04) 0%,transparent 70%);pointer-events:none;}
+.hero-left{position:relative;z-index:1;padding:88px 56px;}
+.hero-club-badge{display:inline-flex;align-items:center;gap:8px;
+  background:white;border:2px solid var(--nude-lt);border-radius:24px;
+  padding:8px 18px;margin-bottom:24px;box-shadow:var(--shadow-sm);}
+.hcb-icon{font-size:18px;}
+.hcb-text{font-family:'Poppins',sans-serif;font-size:12px;font-weight:700;color:var(--pink);letter-spacing:0.3px;}
+.hero-h1{font-family:'Pacifico',cursive;font-size:clamp(42px,5vw,72px);
+  line-height:1.2;color:var(--plum);margin-bottom:14px;letter-spacing:0.5px;}
+.hero-h1 .pink{color:var(--pink);}
+.hero-h1 .block{display:block;}
+.hero-sub{font-size:16px;font-weight:300;line-height:1.85;color:var(--mid);
+  max-width:440px;margin-bottom:28px;}
+.hero-sub strong{color:var(--plum);font-weight:600;}
+/* match tagline */
+.hero-match{display:inline-flex;align-items:center;gap:10px;
+  background:var(--pink-pale);border:1.5px solid rgba(232,69,106,0.25);
+  border-radius:12px;padding:10px 18px;margin-bottom:32px;}
+.hm-icons{font-size:20px;}
+.hm-text{font-size:13.5px;font-weight:700;color:var(--pink);letter-spacing:0.3px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+.btn-pink{background:var(--pink);color:white;border:none;border-radius:28px;
+  padding:14px 32px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.25s;display:flex;align-items:center;gap:8px;}
+.btn-pink:hover{background:var(--pink-dk);transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,69,106,0.35);}
+.btn-outline{background:white;color:var(--plum);border:2px solid var(--border-md);border-radius:28px;
+  padding:12px 26px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--pink);color:var(--pink);background:var(--pink-pale);}
+.hero-perks{display:flex;gap:16px;flex-wrap:wrap;}
+.hp{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--mid);}
+.hp-icon{font-size:16px;}
+/* HERO RIGHT */
+.hero-right{position:relative;z-index:1;padding:60px 56px 60px 20px;display:flex;align-items:center;justify-content:center;}
+.hero-img-stack{position:relative;width:100%;max-width:460px;}
+.hero-main-img{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
+.hero-main-img img{width:100%;aspect-ratio:3/4;object-fit:cover;
+  filter:brightness(0.93) saturate(1.05);transition:transform 0.5s;}
+.hero-main-img:hover img{transform:scale(1.03);}
+/* floating cards */
+.hero-float-card{position:absolute;background:white;border-radius:14px;padding:12px 16px;
+  box-shadow:var(--shadow);border:1px solid var(--blush-dk);}
+.hfc1{bottom:24px;left:-18%;animation:floatcard 3.5s ease-in-out infinite;}
+.hfc2{top:18%;right:-12%;animation:floatcard 4s ease-in-out infinite 0.5s;}
+@keyframes floatcard{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hfc-icon{font-size:22px;margin-bottom:4px;display:block;}
+.hfc-title{font-size:11px;font-weight:700;color:var(--plum);margin-bottom:2px;}
+.hfc-sub{font-size:10px;color:var(--light);}
+
+/* MARQUEE */
+.marquee{background:var(--plum);padding:13px 0;overflow:hidden;white-space:nowrap;position:relative;z-index:1;}
+.marquee-track{display:inline-flex;animation:mar 22s linear infinite;}
+.mi{display:inline-flex;align-items:center;gap:14px;padding:0 20px;
+  font-family:'Poppins',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);}
+.ms{color:var(--pink-lt);font-size:12px;}
+@keyframes mar{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* MATCH SECTION */
+.match-section{padding:80px 56px;background:var(--ivory);position:relative;z-index:1;}
+.ms-inner{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:44px;}
+.match-tile{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:all 0.3s;}
+.match-tile:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.mt-img{overflow:hidden;}
+.mt-img img{width:100%;aspect-ratio:3/4;object-fit:cover;
+  filter:brightness(0.82) saturate(1.05);transition:all 0.5s;}
+.match-tile:hover .mt-img img{transform:scale(1.04);filter:brightness(0.95);}
+.mt-overlay{position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(61,31,45,0.8) 0%,rgba(61,31,45,0.1) 45%,transparent 70%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:28px;}
+.mt-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--nude-lt);margin-bottom:8px;}
+.mt-name{font-family:'Pacifico',cursive;font-size:22px;color:white;margin-bottom:8px;line-height:1.2;}
+.mt-price{font-size:13px;font-weight:700;color:var(--nude-lt);}
+.mt-badge{position:absolute;top:16px;right:16px;background:var(--pink);color:white;
+  border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;}
+
+/* PRODUCTS */
+.products{padding:80px 56px;background:var(--blush);position:relative;z-index:1;}
+.prods-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;}
+.prod-card{background:white;border-radius:20px;overflow:hidden;cursor:pointer;
+  border:2px solid var(--blush-dk);transition:all 0.3s;position:relative;}
+.prod-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--pink);}
+.pc-img{aspect-ratio:1/1;overflow:hidden;background:var(--ivory-mid);position:relative;}
+.pc-img img{width:100%;height:100%;object-fit:cover;
+  filter:brightness(0.94) saturate(1.02);transition:all 0.5s ease;}
+.prod-card:hover .pc-img img{transform:scale(1.06);filter:brightness(1) saturate(1.05);}
+.pc-badge{position:absolute;top:12px;left:12px;border-radius:14px;padding:4px 12px;
+  font-size:10px;font-weight:700;z-index:2;}
+.pc-badge.matching{background:var(--pink);color:white;}
+.pc-badge.pet{background:var(--plum);color:white;}
+.pc-badge.new{background:var(--rose);color:white;}
+.pc-wish{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.9);border:none;font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+  opacity:0;z-index:2;box-shadow:var(--shadow-sm);}
+.prod-card:hover .pc-wish{opacity:1;}
+.pc-wish:hover{background:var(--pink);color:white;transform:scale(1.15);}
+.pc-body{padding:16px 18px 20px;}
+.pc-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--light);margin-bottom:6px;}
+.pc-name{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;color:var(--plum);
+  line-height:1.4;margin-bottom:10px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pc-price{font-family:'Poppins',sans-serif;font-size:19px;font-weight:800;color:var(--pink);}
+.pc-atc{width:100%;margin-top:10px;background:var(--pink-pale);color:var(--pink);
+  border:1.5px solid rgba(232,69,106,0.2);border-radius:12px;padding:9px;
+  font-family:'Poppins',sans-serif;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;}
+.pc-atc:hover{background:var(--pink);color:white;border-color:var(--pink);}
+
+/* LIFESTYLE SPLIT */
+.lifestyle{display:grid;grid-template-columns:1fr 1fr;position:relative;z-index:1;}
+.ls-img{overflow:hidden;min-height:520px;position:relative;}
+.ls-img img{width:100%;height:100%;object-fit:cover;filter:brightness(0.8) saturate(1.05);transition:transform 0.6s;}
+.lifestyle:hover .ls-img img{transform:scale(1.03);}
+.ls-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(to right,transparent 55%,var(--blush) 100%);}
+.ls-content{background:var(--blush);padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.ls-eyebrow{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  color:var(--pink);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.ls-eyebrow::after{content:'';flex:0 0 20px;height:2px;background:var(--pink);}
+.ls-title{font-family:'Pacifico',cursive;font-size:clamp(28px,3.5vw,46px);
+  color:var(--plum);line-height:1.25;margin-bottom:16px;}
+.ls-title .pink{color:var(--pink);}
+.ls-desc{font-size:15px;font-weight:300;line-height:1.85;color:var(--mid);margin-bottom:28px;max-width:400px;}
+.ls-perks{display:flex;flex-direction:column;gap:11px;margin-bottom:32px;}
+.ls-perk{display:flex;align-items:center;gap:12px;font-size:13.5px;font-weight:600;color:var(--mid);}
+.lsp-icon{font-size:18px;}
+
+/* CLUB CTA */
+.club-cta{padding:80px 56px;background:var(--pink);text-align:center;
+  position:relative;overflow:hidden;z-index:1;}
+.club-cta::before{content:'🐾';position:absolute;left:60px;top:50%;transform:translateY(-50%);
+  font-size:120px;opacity:0.1;}
+.club-cta::after{content:'🐾';position:absolute;right:60px;top:50%;transform:translateY(-50%);
+  font-size:120px;opacity:0.1;}
+.cc-inner{max-width:580px;margin:0 auto;position:relative;z-index:1;}
+.cc-icon{font-size:48px;margin-bottom:16px;display:block;}
+.cc-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.65);margin-bottom:12px;display:block;}
+.cc-title{font-family:'Pacifico',cursive;font-size:clamp(30px,5vw,52px);
+  color:white;margin-bottom:10px;line-height:1.2;}
+.cc-sub{font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);margin-bottom:32px;line-height:1.8;}
+.btn-white{background:white;color:var(--pink);border:none;border-radius:28px;
+  padding:15px 36px;font-family:'Poppins',sans-serif;font-size:14px;font-weight:800;
+  cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-white:hover{background:var(--ivory);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.2);}
+.cc-note{font-size:12px;color:rgba(255,255,255,0.5);margin-top:14px;}
+
+/* NEWSLETTER */
+.newsletter{padding:80px 56px;background:var(--plum);text-align:center;
+  position:relative;overflow:hidden;z-index:1;}
+.newsletter::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,69,106,0.12),transparent 70%);pointer-events:none;}
+.nl-inner{max-width:520px;margin:0 auto;position:relative;z-index:1;}
+.nl-paw{font-size:44px;margin-bottom:16px;display:block;}
+.nl-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--nude-lt);margin-bottom:12px;display:block;}
+.nl-title{font-family:'Pacifico',cursive;font-size:clamp(30px,5vw,50px);
+  color:white;margin-bottom:12px;line-height:1.2;}
+.nl-title .pink{color:var(--pink-lt);}
+.nl-sub{font-size:14px;font-weight:300;color:rgba(255,255,255,0.55);margin-bottom:12px;line-height:1.8;}
+.nl-off{display:inline-block;background:var(--pink);color:white;border-radius:20px;
+  padding:5px 18px;font-size:13px;font-weight:800;margin-bottom:28px;}
+.nl-form{display:flex;gap:0;max-width:440px;margin:0 auto 12px;}
+.nl-input{flex:1;background:rgba(255,255,255,0.1);border:2px solid rgba(255,255,255,0.2);
+  border-right:none;border-radius:28px 0 0 28px;padding:14px 20px;
+  font-family:'Poppins',sans-serif;font-size:14px;color:white;outline:none;transition:border-color 0.2s;}
+.nl-input:focus{border-color:var(--pink-lt);}
+.nl-input::placeholder{color:rgba(255,255,255,0.4);}
+.nl-btn{background:var(--pink);color:white;border:none;border-radius:0 28px 28px 0;
+  padding:14px 22px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:background 0.2s;}
+.nl-btn:hover{background:var(--pink-lt);}
+.nl-note{font-size:11px;color:rgba(255,255,255,0.3);}
+
+/* FOOTER */
+footer{background:var(--plum);border-top:1px solid rgba(255,255,255,0.08);
+  padding:64px 56px 28px;position:relative;z-index:1;}
+.ft-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;margin-bottom:48px;}
+.ft-logo{font-family:'Pacifico',cursive;font-size:24px;color:white;margin-bottom:10px;}
+.ft-logo .pink{color:var(--pink-lt);}
+.ft-tagline{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--nude);margin-bottom:14px;display:block;}
+.ft-desc{font-size:12.5px;font-weight:300;color:rgba(255,255,255,0.4);
+  line-height:1.8;max-width:250px;margin-bottom:20px;}
+.ft-socs{display:flex;gap:8px;}
+.ft-soc{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;
+  justify-content:center;font-size:16px;cursor:pointer;transition:all 0.2s;}
+.ft-soc:hover{background:var(--pink);border-color:var(--pink);}
+.ft-hd{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(255,255,255,0.3);margin-bottom:18px;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.ft-links a{font-size:13px;color:rgba(255,255,255,0.55);text-decoration:none;
+  font-weight:400;transition:color 0.2s;}
+.ft-links a:hover{color:var(--pink-lt);}
+.ft-bot{border-top:1px solid rgba(255,255,255,0.08);padding-top:24px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ft-copy{font-size:11px;color:rgba(255,255,255,0.3);}
+
+/* MOBILE MENU */
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--ivory);z-index:200;
+  flex-direction:column;padding:26px;overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mm-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px;}
+.mm-logo{font-family:'Pacifico',cursive;font-size:22px;color:var(--pink);}
+.mm-close{width:36px;height:36px;border-radius:50%;background:var(--pink-pale);
+  border:1.5px solid rgba(232,69,106,0.2);color:var(--pink);font-size:15px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.mm-links{display:flex;flex-direction:column;flex:1;}
+.mm-links a{font-family:'Pacifico',cursive;font-size:28px;
+  color:var(--plum);text-decoration:none;padding:12px 0;
+  border-bottom:1.5px solid var(--blush-dk);transition:color 0.15s;}
+.mm-links a:hover{color:var(--pink);}
+.mm-links a:last-child{border-bottom:none;}
+.mm-btns{margin-top:28px;display:flex;flex-direction:column;gap:10px;}
+.mm-shop{background:var(--pink);color:white;border:none;border-radius:24px;padding:15px;
+  font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;cursor:pointer;}
+.mm-about{background:var(--pink-pale);color:var(--pink);border:1.5px solid rgba(232,69,106,0.25);
+  border-radius:24px;padding:13px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.8s ease,transform 0.8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}
+.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
+.reveal.d5{transition-delay:.5s}.reveal.d6{transition-delay:.6s}
+.reveal.d7{transition-delay:.7s}
+
+/* TABLET */
+@media(max-width:1024px){
+  nav{padding:0 24px;}.nav-links{display:none;}.hamburger{display:flex;}.nav-free-badge{display:none;}
+  .hero{grid-template-columns:1fr;}.hero-left{padding:60px 28px;min-height:auto;}
+  .hero-right{padding:20px 28px 48px;}.hero-float-card{display:none;}
+  .match-section{padding:64px 28px;}.ms-inner{grid-template-columns:1fr 1fr;}
+  .products{padding:64px 28px;}.prods-grid{grid-template-columns:repeat(2,1fr);}
+  .lifestyle{grid-template-columns:1fr;}.ls-img{min-height:380px;}.ls-content{padding:56px 28px;}
+  .club-cta{padding:60px 28px;}.club-cta::before,.club-cta::after{display:none;}
+  .newsletter{padding:64px 28px;}
+  footer{padding:56px 28px 24px;}.ft-top{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media(max-width:768px){
+  nav{padding:0 20px;height:62px;}.nav-logo{font-size:19px;}
+  .hero-left{padding:44px 20px;}.hero-h1{font-size:clamp(36px,10vw,54px);}
+  .hero-sub{font-size:14.5px;margin-bottom:16px;}
+  .hero-btns{flex-direction:column;}.btn-pink,.btn-outline{width:100%;justify-content:center;}
+  .hero-right{padding:0 20px 44px;}
+  .match-section{padding:52px 20px;}.ms-inner{grid-template-columns:1fr 1fr;gap:10px;}
+  .products{padding:52px 20px;}.prods-grid{grid-template-columns:1fr 1fr;gap:12px;}
+  .lifestyle{grid-template-columns:1fr;}.ls-img{min-height:280px;}.ls-content{padding:44px 20px;}
+  .club-cta{padding:52px 20px;}
+  .newsletter{padding:56px 20px;}.nl-form{flex-direction:column;}
+  .nl-input{border-right:2px solid rgba(255,255,255,0.2);border-radius:28px 28px 0 0;border-bottom:none;}
+  .nl-btn{border-radius:0 0 28px 28px;width:100%;}
+  footer{padding:48px 20px 22px;}.ft-top{grid-template-columns:1fr 1fr;gap:24px;}
+  .ft-bot{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:34px;}.ms-inner{grid-template-columns:1fr 1fr;}
+  .prods-grid{grid-template-columns:1fr 1fr;}.ft-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- Announce -->
+<div class="announce">
+  <div class="announce-track" id="at">
+    <span class="at-item">🐾 Free shipping on orders $75+</span><span class="at-sep">•</span>
+    <span class="at-item">✨ Join the Club — 15% off your first order</span><span class="at-sep">•</span>
+    <span class="at-item">🐾 Free shipping on orders $75+</span><span class="at-sep">•</span>
+    <span class="at-item">🐕 Match with your fur baby!</span><span class="at-sep">•</span>
+    <span class="at-item">🐾 Free shipping on orders $75+</span><span class="at-sep">•</span>
+    <span class="at-item">✨ Join the Club — 15% off your first order</span><span class="at-sep">•</span>
+    <span class="at-item">🐾 Free shipping on orders $75+</span><span class="at-sep">•</span>
+    <span class="at-item">🐕 Match with your fur baby!</span><span class="at-sep">•</span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Pretty Paws Club <span class="paw">🐾</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Pretty Paws Collection</a></li>
+    <li><a href="#">About the Club</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-free-badge">🚚 Free Shipping $75+</div>
+    <button class="nav-shop">Shop Now 🐾</button>
+    <button class="hamburger" onclick="openMenu()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mm">
+  <div class="mm-top">
+    <div class="mm-logo">Pretty Paws Club 🐾</div>
+    <button class="mm-close" onclick="closeMenu()">✕</button>
+  </div>
+  <nav class="mm-links">
+    <a href="#" onclick="closeMenu()">Home</a>
+    <a href="#" onclick="closeMenu()">Collection</a>
+    <a href="#" onclick="closeMenu()">About the Club</a>
+    <a href="#" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mm-btns">
+    <button class="mm-shop" onclick="closeMenu()">Shop Now 🐾</button>
+    <button class="mm-about" onclick="closeMenu()">About the Club</button>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-arc"></div>
+  <div class="hero-arc2"></div>
+  <div class="hero-left">
+    <div class="hero-club-badge"><span class="hcb-icon">✨</span><span class="hcb-text">Welcome to the Club!</span></div>
+    <h1 class="hero-h1">
+      <span class="block">Cherish</span>
+      <span class="block">Every <span class="pink">Moment</span></span>
+    </h1>
+    <p class="hero-sub">We believe in the magic of companionship — where every wag and purr brings <strong>happiness and joy</strong>. Dress yourself and your fur baby in matching style.</p>
+    <div class="hero-match">
+      <span class="hm-icons">🧑‍🦱🐶</span>
+      <span class="hm-text">Match With Your Fur Baby</span>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-pink">🐾 Shop the Collection →</button>
+      <button class="btn-outline">About the Club</button>
+    </div>
+    <div class="hero-perks">
+      <div class="hp"><span class="hp-icon">🚚</span>Free Shipping $75+</div>
+      <div class="hp"><span class="hp-icon">✨</span>15% Off First Order</div>
+      <div class="hp"><span class="hp-icon">🐾</span>Matching Styles</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-stack">
+      <div class="hero-main-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/blonde-west-highland-terrier.jpg&w=800&output=jpg" alt="Pretty Paws Club">
+      </div>
+      <div class="hero-float-card hfc1">
+        <span class="hfc-icon">🐶</span>
+        <div class="hfc-title">Pet Hoodie</div>
+        <div class="hfc-sub">$35.99</div>
+      </div>
+      <div class="hero-float-card hfc2">
+        <span class="hfc-icon">👕</span>
+        <div class="hfc-title">Matching Hoodie</div>
+        <div class="hfc-sub">$55.00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee">
+  <div class="marquee-track" id="mq">
+    <span class="mi"><span class="ms">🐾</span>Pretty Paws Club</span>
+    <span class="mi"><span class="ms">🐾</span>Match With Your Fur Baby</span>
+    <span class="mi"><span class="ms">🐾</span>Pet Hoodie</span>
+    <span class="mi"><span class="ms">🐾</span>Matching Sets</span>
+    <span class="mi"><span class="ms">🐾</span>Cherish Every Moment</span>
+    <span class="mi"><span class="ms">🐾</span>Bandana Collars</span>
+    <span class="mi"><span class="ms">🐾</span>Pet Bowls</span>
+    <span class="mi"><span class="ms">🐾</span>Free Shipping $75+</span>
+    <span class="mi"><span class="ms">🐾</span>Pretty Paws Club</span>
+    <span class="mi"><span class="ms">🐾</span>Match With Your Fur Baby</span>
+    <span class="mi"><span class="ms">🐾</span>Pet Hoodie</span>
+    <span class="mi"><span class="ms">🐾</span>Matching Sets</span>
+    <span class="mi"><span class="ms">🐾</span>Cherish Every Moment</span>
+    <span class="mi"><span class="ms">🐾</span>Bandana Collars</span>
+    <span class="mi"><span class="ms">🐾</span>Pet Bowls</span>
+    <span class="mi"><span class="ms">🐾</span>Free Shipping $75+</span>
+  </div>
+</div>
+
+<!-- Match Section — the signature feature -->
+<section class="match-section">
+  <div style="text-align:center;" class="reveal">
+    <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--pink);margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:10px;">The Signature Look <span style="display:inline-block;width:20px;height:2px;background:var(--pink);vertical-align:middle;"></span></div>
+    <h2 style="font-family:'Pacifico',cursive;font-size:clamp(28px,4vw,46px);color:var(--plum);">Rock the <span style="color:var(--pink);">Club Look</span> Together</h2>
+  </div>
+  <div class="ms-inner">
+    <div class="match-tile reveal d1">
+      <div class="mt-img"><img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/10455480563125319989_2048.jpg&w=700&output=jpg" alt="Rock the Club Look"></div>
+      <div class="mt-overlay">
+        <div class="mt-tag">For You</div>
+        <div class="mt-name">Pretty Paws Club Hoodie</div>
+        <div class="mt-price">$55.00 — Match with your pet!</div>
+      </div>
+      <div class="mt-badge">Bestseller</div>
+    </div>
+    <div class="match-tile reveal d2">
+      <div class="mt-img"><img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/16216923510831258910_2048.jpg&w=700&output=jpg" alt="Eat in Style"></div>
+      <div class="mt-overlay">
+        <div class="mt-tag">For Your Pet</div>
+        <div class="mt-name">Pretty Paws Pet Bowl</div>
+        <div class="mt-price">$35.00 — Eat in style!</div>
+      </div>
+      <div class="mt-badge">New</div>
+    </div>
+  </div>
+</section>
+
+<!-- All Products -->
+<section class="products">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;" class="reveal">
+    <div>
+      <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--pink);margin-bottom:10px;display:flex;align-items:center;gap:10px;">The Full Collection <span style="display:inline-block;width:20px;height:2px;background:var(--pink);vertical-align:middle;"></span></div>
+      <h2 style="font-family:'Pacifico',cursive;font-size:clamp(26px,3.5vw,42px);color:var(--plum);">Pretty Paws <span style="color:var(--pink);">Picks</span></h2>
+    </div>
+    <a href="#" style="font-size:13px;font-weight:700;color:var(--pink);text-decoration:none;display:flex;align-items:center;gap:6px;">View all 7 →</a>
+  </div>
+  <div class="prods-grid">
+
+    <div class="prod-card reveal d1">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/285925937982322941_2048.jpg&w=600&output=jpg" alt="Matching Hoodie">
+        <div class="pc-badge matching">Matching</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For You · Matching</div>
+        <div class="pc-name">Pretty Paws Club Hoodie — Match With Your Fur Baby</div>
+        <div class="pc-price">$55.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d2">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/9249134605815326223_2048.jpg&w=600&output=jpg" alt="Crop Hoodie">
+        <div class="pc-badge matching">Matching</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For You · Cropped</div>
+        <div class="pc-name">Pretty Paws Club Crop Hoodie — Match with Your Fur Baby</div>
+        <div class="pc-price">$50.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d3">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/6819427954401710119_2048.jpg&w=600&output=jpg" alt="Pet Hoodie">
+        <div class="pc-badge pet">For Pets</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For Your Pet</div>
+        <div class="pc-name">Pretty Paws Club Pet Hoodie</div>
+        <div class="pc-price">$35.99</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d4">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/8911476127661386955_2048.jpg&w=600&output=jpg" alt="Bandana Collar">
+        <div class="pc-badge pet">For Pets</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For Your Pet</div>
+        <div class="pc-name">"Pretty Paws Club" Pet Bandana Collar</div>
+        <div class="pc-price">$25.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d5">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/17951494643996552899_2048.jpg&w=600&output=jpg" alt="Pet Bowl">
+        <div class="pc-badge new">New</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For Your Pet</div>
+        <div class="pc-name">Pretty Paws Club Pet Bowl</div>
+        <div class="pc-price">$35.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d6">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/1708027250922889182_2048.jpg&w=600&output=jpg" alt="Pet Tank Top">
+        <div class="pc-badge pet">For Pets</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">For Your Pet · Summer</div>
+        <div class="pc-name">Pretty Paws Club Pet Tank Top</div>
+        <div class="pc-price">$30.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+    <div class="prod-card reveal d7" style="display:flex;flex-direction:column;">
+      <div class="pc-img">
+        <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/20260316133750-1f1213d5-3d9f-646e-b0b7-16bebf927c2e.png&w=600&output=jpg" alt="Pet Tag">
+        <div class="pc-badge new">New</div>
+        <button class="pc-wish">♡</button>
+      </div>
+      <div class="pc-body">
+        <div class="pc-cat">Personalized</div>
+        <div class="pc-name">Pretty Paws Club Pet Tag — Dog & Cat ID Tag</div>
+        <div class="pc-price">$15.00</div>
+        <button class="pc-atc">Shop Now</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lifestyle Split -->
+<div class="lifestyle">
+  <div class="ls-img">
+    <img src="https://wsrv.nl/?url=prettypawsclub.myshopify.com/cdn/shop/files/973087954808193788_2048.jpg&w=900&output=jpg" alt="Pretty Paws Club Lifestyle">
+  </div>
+  <div class="ls-content reveal">
+    <div class="ls-eyebrow">About the Club</div>
+    <h3 class="ls-title">Where <span class="pink">Love</span> Gets a Look.</h3>
+    <p class="ls-desc">Pretty Paws Club is more than a pet brand — it's a community. We make matching styles for you and your fur baby because the bond you share deserves to be seen.</p>
+    <div class="ls-perks">
+      <div class="ls-perk"><span class="lsp-icon">👕</span>Matching hoodies and crop styles for you</div>
+      <div class="ls-perk"><span class="lsp-icon">🐶</span>Coordinating pet hoodies, tanks & collars</div>
+      <div class="ls-perk"><span class="lsp-icon">🏷️</span>Personalized ID tags & stylish pet bowls</div>
+      <div class="ls-perk"><span class="lsp-icon">🚚</span>Free shipping on orders over $75</div>
+    </div>
+    <button class="btn-pink">Join the Club 🐾</button>
+  </div>
+</div>
+
+<!-- Club CTA -->
+<div class="club-cta reveal">
+  <div class="cc-inner">
+    <span class="cc-icon">🎉</span>
+    <span class="cc-eyebrow">Exclusive Members Offer</span>
+    <h3 class="cc-title">Get 15% Off Your First Order!</h3>
+    <p class="cc-sub">Join our club and receive exclusive offers, new product updates, and special discounts for you & your furry friends!</p>
+    <button class="btn-white">✨ Join the Club Now →</button>
+    <p class="cc-note">By signing up, you agree to receive email marketing. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="nl-inner reveal">
+    <span class="nl-paw">🐾</span>
+    <span class="nl-eyebrow">Join Our Community</span>
+    <h2 class="nl-title">Pretty Paws,<br><span class="pink">Pretty Deals.</span></h2>
+    <p class="nl-sub">New arrivals, exclusive discounts and club updates — delivered straight to your inbox.</p>
+    <div class="nl-off">✨ 15% OFF your first order</div>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="your@email.com">
+      <button class="nl-btn">Join Club →</button>
+    </div>
+    <div class="nl-note">Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo">Pretty Paws Club <span class="pink">🐾</span></div>
+      <span class="ft-tagline">Match With Your Fur Baby</span>
+      <p class="ft-desc">We believe in the magic of companionship — where every wag and purr brings happiness and joy. Cherish every moment.</p>
+      <div class="ft-socs">
+        <div class="ft-soc" onclick="window.open('https://www.facebook.com/share/16yYrs6Cj5/')">📘</div>
+        <div class="ft-soc" onclick="window.open('https://www.instagram.com/officialprettypawsclub')">📷</div>
+        <div class="ft-soc" onclick="window.open('http://www.tiktok.com/@officialprettypawsclub')">🎵</div>
+      </div>
+    </div>
+    <div>
+      <div class="ft-hd">Shop</div>
+      <ul class="ft-links">
+        <li><a href="#">All Products</a></li>
+        <li><a href="#">Matching Hoodies</a></li>
+        <li><a href="#">Pet Hoodies</a></li>
+        <li><a href="#">Pet Bandana Collar</a></li>
+        <li><a href="#">Pet Bowl</a></li>
+        <li><a href="#">Pet Tank Top</a></li>
+        <li><a href="#">Pet ID Tag</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-hd">Club</div>
+      <ul class="ft-links">
+        <li><a href="#">About the Club</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2026 Pretty Paws Club. All rights reserved. Powered by Shopify.</div>
+    <div class="ft-copy">Made with ❤️ for fur babies everywhere 🐾</div>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// announce ticker dupe
+const at=document.getElementById('at');at.innerHTML+=at.innerHTML;
+// marquee dupe
+const mq=document.getElementById('mq');mq.innerHTML+=mq.innerHTML;
+// wishlist
+document.querySelectorAll('.pc-wish').forEach(b=>{
+  b.addEventListener('click',e=>{e.stopPropagation();
+    b.textContent=b.textContent==='♡'?'♥':'♡';
+    b.style.background=b.textContent==='♥'?'var(--pink)':'';
+    b.style.color=b.textContent==='♥'?'white':'';});
+});
+// atc feedback
+document.querySelectorAll('.pc-atc').forEach(b=>{
+  b.addEventListener('click',()=>{const o=b.textContent;
+    b.textContent='✓ Added!';b.style.background='var(--pink)';b.style.color='white';b.style.borderColor='var(--pink)';
+    setTimeout(()=>{b.textContent=o;b.style.background='';b.style.color='';b.style.borderColor='';},1800);});
+});
+function openMenu(){document.getElementById('mm').classList.add('open');document.body.style.overflow='hidden';}
+function closeMenu(){document.getElementById('mm').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+</script>
+</body>
+</html>
